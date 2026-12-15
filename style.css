@@ -17,3 +17,20 @@
   box-shadow: 0 4px 14px rgba(0, 0, 0, .45);
 }
 .discord-canto:hover, .discord-canto:focus-visible { background: #7983f5; }
+.ferramentas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; margin-bottom: 24px; }
+.filtros { display: flex; flex-wrap: wrap; gap: 10px; }
+.filtro {
+  font: inherit; font-weight: 600; cursor: pointer;
+  background: transparent; color: var(--ciano);
+  border: 2px solid var(--ciano); border-radius: 999px;
+  padding: 8px 18px;
+}
+.filtro:hover, .filtro:focus-visible { background: var(--bloco); }
+.filtro.ativo { background: var(--ciano); color: #140a2e; }
+.busca {
+  font: inherit; color: var(--texto);
+  background: var(--bloco); border: 2px solid var(--roxo); border-radius: 8px;
+  padding: 10px 14px; min-width: 200px; flex: 1; max-width: 320px;
+}
+.busca:focus-visible { outline: 2px solid var(--ciano); }
+.vazio { opacity: .8; padding: 20px 0; }
