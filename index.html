@@ -1,0 +1,66 @@
+# Nexus-Select-oficial
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexus Select | Loja de Blox Fruits</title>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="topo">
+    <a class="logo" href="#inicio">Nexus Select</a>
+    <div class="menu">
+      <a href="#produtos">Produtos</a>
+      <a href="#como-comprar">Como comprar</a>
+      <a class="botao" id="btn-discord" href="#">Discord</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="inicio">
+    <h1>Nexus Select</h1>
+    <p>Contas, frutas e serviços de Blox Fruits. Escolha o que quer e finalize pelo nosso Discord.</p>
+    <a class="botao" href="#produtos">Ver produtos</a>
+  </header>
+
+  <main>
+    <section class="secao" id="produtos">
+      <h2>Produtos</h2>
+      <div class="grade" id="lista-produtos"></div>
+    </section>
+
+    <section class="secao" id="como-comprar">
+      <h2>Como comprar</h2>
+      <ol class="passos">
+        <li><strong>Escolha</strong>Veja os produtos e decida o que quer.</li>
+        <li><strong>Abra um ticket</strong>Clique em comprar e entre no nosso Discord.</li>
+        <li><strong>Combine o pagamento</strong>Acerte os detalhes com a nossa equipe.</li>
+        <li><strong>Receba</strong>Depois da confirmação, entregamos o seu pedido.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>Nexus Select não é afiliada à Roblox nem ao Blox Fruits.</footer>
+
+  <script src="produtos.js"></script>
+  <script>
+    document.getElementById("btn-discord").href = DISCORD;
+
+    const lista = document.getElementById("lista-produtos");
+    produtos.forEach(function (p) {
+      const preco = p.preco > 0
+        ? p.preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
+        : "Consulte o preço";
+      lista.insertAdjacentHTML("beforeend",
+        '<article class="cartao">' +
+          '<span class="tag">' + p.categoria + '</span>' +
+          '<h3>' + p.nome + '</h3>' +
+          '<p class="desc">' + p.descricao + '</p>' +
+          '<p class="preco">' + preco + '</p>' +
+          '<a class="botao" href="' + DISCORD + '">Comprar no Discord</a>' +
+        '</article>');
+    });
+  </script>
+</body>
+</html>
