@@ -25,7 +25,12 @@
   <main>
     <section class="secao" id="produtos">
       <h2>Produtos</h2>
+      <div class="ferramentas">
+        <div class="filtros" id="filtros"></div>
+        <input class="busca" id="busca" type="search" placeholder="Buscar produto" aria-label="Buscar produto">
+      </div>
       <div class="grade" id="lista-produtos"></div>
+      <p class="vazio" id="vazio" hidden>Nenhum produto encontrado. Tente outro nome ou categoria.</p>
     </section>
 
     <section class="secao" id="como-comprar">
@@ -48,22 +53,56 @@
     document.getElementById("btn-discord").href = DISCORD;
 
     const lista = document.getElementById("lista-produtos");
-    produtos.forEach(function (p) {
-      const preco = p.preco > 0
-        ? p.preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
-        : "Consulte o preço";
-      const botao = p.link
-        ? '<a class="botao" href="' + p.link + '" target="_blank" rel="noopener">Comprar</a>'
-        : '<span class="botao desativado">Em breve</span>';
-      lista.insertAdjacentHTML("beforeend",
-        '<article class="cartao">' +
-          '<span class="tag">' + p.categoria + '</span>' +
-          '<h3>' + p.nome + '</h3>' +
-          '<p class="desc">' + p.descricao + '</p>' +
-          '<p class="preco">' + preco + '</p>' +
-          botao +
-        '</article>');
+    const filtros = document.getElementById("filtros");
+    const busca = document.getElementById("busca");
+    const vazio = document.getElementById("vazio");
+    let categoriaAtual = "Todos";
+
+    // Cria os botões de categoria a partir do produtos.js
+    const categorias = ["Todos"].concat(Array.from(new Set(produtos.map(function (p) { return p.categoria; }))));
+    categorias.forEach(function (nome) {
+      const b = document.createElement("button");
+      b.className = "filtro" + (nome === categoriaAtual ? " ativo" : "");
+      b.textContent = nome;
+      b.addEventListener("click", function () {
+        categoriaAtual = nome;
+        document.querySelectorAll(".filtro").forEach(function (x) { x.classList.toggle("ativo", x === b); });
+        mostrar();
+      });
+      filtros.appendChild(b);
     });
+
+    function mostrar() {
+      const termo = busca.value.trim().toLowerCase();
+      const encontrados = produtos.filter(function (p) {
+        const daCategoria = categoriaAtual === "Todos" || p.categoria === categoriaAtual;
+        const bateBusca = (p.nome + " " + p.descricao).toLowerCase().includes(termo);
+        return daCategoria && bateBusca;
+      });
+
+      lista.innerHTML = "";
+      vazio.hidden = encontrados.length > 0;
+
+      encontrados.forEach(function (p) {
+        const preco = p.preco > 0
+          ? p.preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
+          : "Consulte o preço";
+        const botao = p.link
+          ? '<a class="botao" href="' + p.link + '" target="_blank" rel="noopener">Comprar</a>'
+          : '<span class="botao desativado">Em breve</span>';
+        lista.insertAdjacentHTML("beforeend",
+          '<article class="cartao">' +
+            '<span class="tag">' + p.categoria + '</span>' +
+            '<h3>' + p.nome + '</h3>' +
+            '<p class="desc">' + p.descricao + '</p>' +
+            '<p class="preco">' + preco + '</p>' +
+            botao +
+          '</article>');
+      });
+    }
+
+    busca.addEventListener("input", mostrar);
+    mostrar();
   </script>
 </body>
 </html>
