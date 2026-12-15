@@ -1,5 +1,111 @@
-.btn-carrinho { cursor: pointer; font: inherit; font-weight: 600; border: 0; padding: 8px 16px; box-shadow: 0 3px 0 var(--roxo); }
+ :root {
+  color-scheme: dark;
+  --fundo: #140a2e;
+  --bloco: #22124a;
+  --roxo: #9d4dff;
+  --ciano: #2ee6ff;
+  --texto: #f3efff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: Rubik, system-ui, sans-serif;
+  line-height: 1.5;
+}
+h1, h2, h3 { font-family: "Russo One", Impact, sans-serif; font-weight: 400; }
+
+.topo {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 20px;
+  background: var(--bloco);
+  border-bottom: 3px solid var(--ciano);
+}
+.logo { font-family: "Russo One", Impact, sans-serif; font-size: 1.3rem; color: var(--texto); text-decoration: none; text-shadow: 2px 2px 0 var(--roxo); }
+.menu { display: flex; gap: 18px; align-items: center; }
+.menu a { color: var(--texto); text-decoration: none; font-weight: 600; }
+.menu a:hover { color: var(--ciano); }
+
+.botao {
+  display: inline-block;
+  background: var(--ciano); color: #140a2e;
+  font-weight: 600; text-decoration: none; text-align: center;
+  padding: 12px 24px; border-radius: 8px;
+  box-shadow: 0 4px 0 var(--roxo);
+}
+.botao:hover, .botao:focus-visible { background: #fff; }
 button.botao { cursor: pointer; font: inherit; font-weight: 600; border: 0; }
+.botao.desativado { opacity: .5; box-shadow: none; cursor: default; }
+
+.hero {
+  text-align: center;
+  padding: 90px 20px;
+  background: radial-gradient(circle at 50% 30%, #4b1d9e 0%, var(--fundo) 70%);
+}
+.hero h1 {
+  font-size: clamp(2.6rem, 12vw, 6rem); line-height: 1; text-transform: uppercase;
+  text-shadow: 4px 4px 0 var(--roxo), 0 0 28px var(--ciano);
+}
+.hero p { margin: 20px auto 28px; max-width: 520px; font-size: 1.15rem; }
+
+.secao { max-width: 1000px; margin: 0 auto; padding: 50px 20px; }
+.secao h2 { font-size: 1.7rem; margin-bottom: 24px; }
+
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.cartao {
+  background: var(--bloco); border-left: 5px solid var(--roxo);
+  padding: 20px; display: flex; flex-direction: column; gap: 6px;
+}
+.cartao .tag { align-self: flex-start; font-size: .8rem; color: var(--ciano); border: 1px solid var(--ciano); border-radius: 999px; padding: 2px 10px; }
+.cartao h3 { font-size: 1.1rem; margin-top: 6px; }
+.cartao .desc { opacity: .8; font-size: .95rem; flex: 1; }
+.cartao .preco { font-family: "Russo One", Impact, sans-serif; font-size: 1.5rem; color: var(--ciano); margin: 8px 0; }
+
+.passos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; list-style: none; counter-reset: passo; }
+.passos li { background: var(--bloco); padding: 20px; counter-increment: passo; }
+.passos li::before { content: counter(passo); display: block; font-family: "Russo One", Impact, sans-serif; font-size: 2rem; color: var(--roxo); }
+.passos strong { display: block; margin-bottom: 4px; }
+
+footer { text-align: center; padding: 30px 20px; font-size: .85rem; opacity: .75; border-top: 1px solid var(--bloco); }
+
+@media (max-width: 560px) { .menu { gap: 12px; font-size: .9rem; } }
+
+.discord-canto {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 20;
+  background: #5865f2;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 12px 18px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .45);
+}
+.discord-canto:hover, .discord-canto:focus-visible { background: #7983f5; }
+
+.ferramentas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; margin-bottom: 24px; }
+.filtros { display: flex; flex-wrap: wrap; gap: 10px; }
+.filtro {
+  font: inherit; font-weight: 600; cursor: pointer;
+  background: transparent; color: var(--ciano);
+  border: 2px solid var(--ciano); border-radius: 999px;
+  padding: 8px 18px;
+}
+.filtro:hover, .filtro:focus-visible { background: var(--bloco); }
+.filtro.ativo { background: var(--ciano); color: #140a2e; }
+.busca {
+  font: inherit; color: var(--texto);
+  background: var(--bloco); border: 2px solid var(--roxo); border-radius: 8px;
+  padding: 10px 14px; min-width: 200px; flex: 1; max-width: 320px;
+}
+.busca:focus-visible { outline: 2px solid var(--ciano); }
+.vazio { opacity: .8; padding: 20px 0; }
+
+.btn-carrinho { cursor: pointer; font: inherit; font-weight: 600; border: 0; padding: 8px 16px; box-shadow: 0 3px 0 var(--roxo); }
 
 .fundo-carrinho { position: fixed; inset: 0; background: rgba(0, 0, 0, .6); z-index: 30; }
 .carrinho {
@@ -21,35 +127,3 @@ button.botao { cursor: pointer; font: inherit; font-weight: 600; border: 0; }
 .pagar.sem-link { background: transparent; color: var(--texto) !important; opacity: .6; border: 1px dashed var(--texto); }
 .total { font-family: "Russo One", Impact, sans-serif; font-size: 1.4rem; color: var(--ciano); }
 .aviso { color: var(--ciano); }
-
-.discord-canto {
-  position: fixed;
-  right: 16px;
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  z-index: 20;
-  background: #5865f2;
-  color: #fff;
-  font-weight: 600;
-  text-decoration: none;
-  padding: 12px 18px;
-  border-radius: 999px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .45);
-}
-.discord-canto:hover, .discord-canto:focus-visible { background: #7983f5; }
-.ferramentas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; margin-bottom: 24px; }
-.filtros { display: flex; flex-wrap: wrap; gap: 10px; }
-.filtro {
-  font: inherit; font-weight: 600; cursor: pointer;
-  background: transparent; color: var(--ciano);
-  border: 2px solid var(--ciano); border-radius: 999px;
-  padding: 8px 18px;
-}
-.filtro:hover, .filtro:focus-visible { background: var(--bloco); }
-.filtro.ativo { background: var(--ciano); color: #140a2e; }
-.busca {
-  font: inherit; color: var(--texto);
-  background: var(--bloco); border: 2px solid var(--roxo); border-radius: 8px;
-  padding: 10px 14px; min-width: 200px; flex: 1; max-width: 320px;
-}
-.busca:focus-visible { outline: 2px solid var(--ciano); }
-.vazio { opacity: .8; padding: 20px 0; }
