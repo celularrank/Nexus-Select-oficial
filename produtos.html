@@ -39,8 +39,25 @@
   nav a.voltar { color: var(--ciano); text-decoration: none; font-weight: 600; }
   main { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
   h1, h2 { font-family: "Russo One", Impact, sans-serif; }
-  h1 { font-size: 2rem; margin-bottom: 8px; }
-  h2 { margin: 40px 0 20px; font-size: 1.5rem; }
+  h1 { font-size: 2rem; margin-bottom: 20px; }
+  h2 { margin: 32px 0 20px; font-size: 1.5rem; }
+
+  /* Barra de categorias */
+  .filtros { display: flex; gap: 10px; flex-wrap: wrap; }
+  .filtro {
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    background: transparent;
+    color: var(--ciano);
+    border: 2px solid var(--ciano);
+    border-radius: 999px;
+    padding: 8px 20px;
+  }
+  .filtro:hover, .filtro:focus-visible { background: var(--bloco); }
+  .filtro.ativo { background: var(--ciano); color: #140a2e; }
+  .categoria[hidden] { display: none; }
+
   .produtos {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -85,56 +102,85 @@
   <main>
     <h1>Produtos</h1>
 
-    <h2>Contas</h2>
-    <div class="produtos">
-      <!-- Para criar outro produto, copie um bloco <div class="produto"> inteiro -->
-      <div class="produto">
-        <h3>Conta Level Máximo</h3>
-        <p class="descricao">Conta no level máximo, pronta para jogar.</p>
-        <p class="preco">R$ 30,00</p>
-        <a class="botao" href="https://discord.gg/SEU-CONVITE">Comprar no Discord</a>
-      </div>
-      <div class="produto">
-        <h3>Conta Sea 2</h3>
-        <p class="descricao">Conta que já está no Sea 2.</p>
-        <p class="preco">R$ 20,00</p>
-        <a class="botao" href="https://discord.gg/SEU-CONVITE">Comprar no Discord</a>
-      </div>
-      <div class="produto">
-        <h3>Conta Sea 3</h3>
-        <p class="descricao">Conta que já está no Sea 3.</p>
-        <p class="preco">R$ 20,00</p>
-        <a class="botao" href="https://discord.gg/SEU-CONVITE">Comprar no Discord</a>
-      </div>
+    <!-- Botões das categorias: o data-filtro tem que ser igual ao data-categoria da seção -->
+    <div class="filtros">
+      <button class="filtro ativo" data-filtro="todos">Todos</button>
+      <button class="filtro" data-filtro="contas">Contas</button>
+      <button class="filtro" data-filtro="frutas">Frutas</button>
+      <button class="filtro" data-filtro="servicos">Serviços</button>
     </div>
 
-    <h2>Frutas</h2>
-    <div class="produtos">
-      <div class="produto">
-        <h3>Fruta Mítica</h3>
-        <p class="descricao">Escolha a fruta mítica no Discord.</p>
-        <p class="preco">R$ 25,00</p>
-        <a class="botao" href="https://discord.gg/SEU-CONVITE">Comprar no Discord</a>
+    <section class="categoria" data-categoria="contas">
+      <h2>Contas</h2>
+      <div class="produtos">
+        <!-- Para criar outro produto, copie um bloco <div class="produto"> inteiro -->
+        <div class="produto">
+          <h3>Conta Level Máximo</h3>
+          <p class="descricao">Conta no level máximo, pronta para jogar.</p>
+          <p class="preco">R$ 00,00</p>
+          <a class="botao" href="https://discord.gg/SEU-CONVITE">Comprar no Discord</a>
+        </div>
+        <div class="produto">
+          <h3>Conta Sea 2</h3>
+          <p class="descricao">Conta que já está no Sea 2.</p>
+          <p class="preco">R$ 00,00</p>
+          <a class="botao" href="https://discord.gg/SEU-CONVITE">Comprar no Discord</a>
+        </div>
+        <div class="produto">
+          <h3>Conta Sea 3</h3>
+          <p class="descricao">Conta que já está no Sea 3.</p>
+          <p class="preco">R$ 00,00</p>
+          <a class="botao" href="https://discord.gg/SEU-CONVITE">Comprar no Discord</a>
+        </div>
       </div>
-      <div class="produto">
-        <h3>Fruta Aleatória</h3>
-        <p class="descricao">Uma fruta sorteada para você.</p>
-        <p class="preco">R$ 10,00</p>
-        <a class="botao" href="https://discord.gg/SEU-CONVITE">Comprar no Discord</a>
-      </div>
-    </div>
+    </section>
 
-    <h2>Serviços</h2>
-    <div class="produtos">
-      <div class="produto">
-        <h3>Serviço de Farm</h3>
-        <p class="descricao">Combine o que você precisa direto no Discord.</p>
-        <p class="preco">R$ 00,00</p>
-        <a class="botao" href="https://discord.gg/SEU-CONVITE">Pedir no Discord</a>
+    <section class="categoria" data-categoria="frutas">
+      <h2>Frutas</h2>
+      <div class="produtos">
+        <div class="produto">
+          <h3>Fruta Mítica</h3>
+          <p class="descricao">Escolha a fruta mítica no Discord.</p>
+          <p class="preco">R$ 00,00</p>
+          <a class="botao" href="https://discord.gg/SEU-CONVITE">Comprar no Discord</a>
+        </div>
+        <div class="produto">
+          <h3>Fruta Aleatória</h3>
+          <p class="descricao">Uma fruta sorteada para você.</p>
+          <p class="preco">R$ 00,00</p>
+          <a class="botao" href="https://discord.gg/SEU-CONVITE">Comprar no Discord</a>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <section class="categoria" data-categoria="servicos">
+      <h2>Serviços</h2>
+      <div class="produtos">
+        <div class="produto">
+          <h3>Serviço de Farm</h3>
+          <p class="descricao">Combine o que você precisa direto no Discord.</p>
+          <p class="preco">R$ 00,00</p>
+          <a class="botao" href="https://discord.gg/SEU-CONVITE">Pedir no Discord</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>Nexus Select não é afiliada à Roblox nem ao Blox Fruits.</footer>
+
+  <script>
+    const botoes = document.querySelectorAll('.filtro');
+    const secoes = document.querySelectorAll('.categoria');
+
+    botoes.forEach(function (botao) {
+      botao.addEventListener('click', function () {
+        const escolhida = botao.dataset.filtro;
+        botoes.forEach(function (b) { b.classList.toggle('ativo', b === botao); });
+        secoes.forEach(function (s) {
+          s.hidden = escolhida !== 'todos' && s.dataset.categoria !== escolhida;
+        });
+      });
+    });
+  </script>
 </body>
-</html>
+</html>     
