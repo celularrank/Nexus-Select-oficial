@@ -13,6 +13,7 @@
     <div class="menu">
       <a href="#produtos">Produtos</a>
       <a href="#como-comprar">Como comprar</a>
+      <button class="botao btn-carrinho" id="abrir-carrinho">Carrinho (<span id="qtd-carrinho">0</span>)</button>
     </div>
   </nav>
 
@@ -36,8 +37,8 @@
     <section class="secao" id="como-comprar">
       <h2>Como comprar</h2>
       <ol class="passos">
-        <li><strong>Escolha</strong>Veja os produtos e clique em comprar.</li>
-        <li><strong>Pague</strong>Pague pelo link de pagamento, com Pix ou cartão.</li>
+        <li><strong>Escolha</strong>Adicione os produtos ao carrinho.</li>
+        <li><strong>Pague</strong>No carrinho, pague cada item pelo link, com Pix ou cartão.</li>
         <li><strong>Receba</strong>Depois da confirmação do pagamento, entregamos o seu pedido.</li>
       </ol>
       <p style="margin-top:16px;opacity:.8">Prefere comprar pelo Discord? Use o botão no canto da tela.</p>
@@ -45,6 +46,19 @@
   </main>
 
   <footer>Nexus Select não é afiliada à Roblox nem ao Blox Fruits.</footer>
+
+  <!-- Carrinho -->
+  <div class="fundo-carrinho" id="fundo-carrinho" hidden></div>
+  <aside class="carrinho" id="carrinho" aria-label="Carrinho" hidden>
+    <div class="carrinho-topo">
+      <h2>Seu carrinho</h2>
+      <button class="fechar" id="fechar-carrinho" aria-label="Fechar carrinho">×</button>
+    </div>
+    <div id="itens-carrinho"></div>
+    <p class="total" id="total-carrinho"></p>
+    <button class="botao" id="copiar-pedido">Copiar pedido para o Discord</button>
+    <p class="aviso" id="aviso-copiado" hidden>Pedido copiado! Cole no seu ticket do Discord.</p>
+  </aside>
 
   <a class="discord-canto" id="btn-discord" href="#" target="_blank" rel="noopener">Comprar pelo Discord</a>
 
@@ -58,7 +72,11 @@
     const vazio = document.getElementById("vazio");
     let categoriaAtual = "Todos";
 
-    // Cria os botões de categoria a partir do produtos.js
+    function dinheiro(v) {
+      return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    /* ---------- Produtos ---------- */
     const categorias = ["Todos"].concat(Array.from(new Set(produtos.map(function (p) { return p.categoria; }))));
     categorias.forEach(function (nome) {
       const b = document.createElement("button");
@@ -74,35 +92,94 @@
 
     function mostrar() {
       const termo = busca.value.trim().toLowerCase();
-      const encontrados = produtos.filter(function (p) {
+      lista.innerHTML = "";
+      let achou = false;
+      produtos.forEach(function (p, i) {
         const daCategoria = categoriaAtual === "Todos" || p.categoria === categoriaAtual;
         const bateBusca = (p.nome + " " + p.descricao).toLowerCase().includes(termo);
-        return daCategoria && bateBusca;
-      });
-
-      lista.innerHTML = "";
-      vazio.hidden = encontrados.length > 0;
-
-      encontrados.forEach(function (p) {
-        const preco = p.preco > 0
-          ? p.preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
-          : "Consulte o preço";
-        const botao = p.link
-          ? '<a class="botao" href="' + p.link + '" target="_blank" rel="noopener">Comprar</a>'
-          : '<span class="botao desativado">Em breve</span>';
+        if (!daCategoria || !bateBusca) return;
+        achou = true;
+        const preco = p.preco > 0 ? dinheiro(p.preco) : "Consulte o preço";
         lista.insertAdjacentHTML("beforeend",
-          '<article class="cartao">' +
-            '<span class="tag">' + p.categoria + '</span>' +
-            '<h3>' + p.nome + '</h3>' +
-            '<p class="desc">' + p.descricao + '</p>' +
-            '<p class="preco">' + preco + '</p>' +
-            botao +
-          '</article>');
+          '<article class="cartao">' '<span class="tag">' + p.categoria + '</span>' '<h3>' + p.nome + '</h3>' '<p class="desc">' + p.descricao + '</p>' '<p class="preco">' + preco + '</p>' '<button class="botao" data-add="' + i + '">Adicionar ao carrinho</button>' '</article>');
       });
+      vazio.hidden = achou;
+    }
+    busca.addEventListener("input", mostrar);
+
+    lista.addEventListener("click", function (e) {
+      const i = e.target.getAttribute("data-add");
+      if (i === null) return;
+      carrinho[i] = (carrinho[i] || 0) + 1;
+      salvar();
+      desenharCarrinho();
+      abrirCarrinho();
+    });
+
+    /* ---------- Carrinho ---------- */
+    let carrinho = {};
+    try { carrinho = JSON.parse(localStorage.getItem("nexus-carrinho")) || {}; } catch (e) { carrinho = {}; }
+
+    const painel = document.getElementById("carrinho");
+    const fundo = document.getElementById("fundo-carrinho");
+    const itens = document.getElementById("itens-carrinho");
+    const total = document.getElementById("total-carrinho");
+    const aviso = document.getElementById("aviso-copiado");
+
+    function salvar() { localStorage.setItem("nexus-carrinho", JSON.stringify(carrinho)); }
+    function abrirCarrinho() { painel.hidden = false; fundo.hidden = false; }
+    function fecharCarrinho() { painel.hidden = true; fundo.hidden = true; }
+    document.getElementById("abrir-carrinho").addEventListener("click", abrirCarrinho);
+    document.getElementById("fechar-carrinho").addEventListener("click", fecharCarrinho);
+    fundo.addEventListener("click", fecharCarrinho);
+
+    function desenharCarrinho() {
+      let somaQtd = 0, somaPreco = 0, html = "";
+      Object.keys(carrinho).forEach(function (i) {
+        const p = produtos[i];
+        const q = carrinho[i];
+        if (!p || q < 1) return;
+        somaQtd += q;
+        somaPreco += p.preco * q;
+        const pagar = p.link
+          ? '<a class="pagar" href="' + p.link + '" target="_blank" rel="noopener">Pagar este item</a>'
+          : '<span class="pagar sem-link">Pagamento em breve</span>';
+        html +=
+          '<div class="item">' '<strong>' + p.nome + '</strong>' '<span>' + (p.preco > 0 ? dinheiro(p.preco) : "Consulte o preço") + '</span>' '<div class="qtd">' '<button data-menos="' + i + '" aria-label="Diminuir">−</button>' '<span>' + q + '</span>' '<button data-mais="' + i + '" aria-label="Aumentar">+</button>' '</div>' pagar '</div>';
+      });
+      itens.innerHTML = html || '<p class="vazio">Seu carrinho está vazio. Escolha um produto para começar.</p>';
+      total.textContent = somaQtd ? "Total: " + dinheiro(somaPreco) : "";
+      document.getElementById("qtd-carrinho").textContent = somaQtd;
+      document.getElementById("copiar-pedido").hidden = !somaQtd;
+      aviso.hidden = true;
     }
 
-    busca.addEventListener("input", mostrar);
+    itens.addEventListener("click", function (e) {
+      const mais = e.target.getAttribute("data-mais");
+      const menos = e.target.getAttribute("data-menos");
+      if (mais !== null) carrinho[mais]++;
+      if (menos !== null) { carrinho[menos]--; if (carrinho[menos] < 1) delete carrinho[menos]; }
+      if (mais !== null || menos !== null) { salvar(); desenharCarrinho(); }
+    });
+
+    document.getElementById("copiar-pedido").addEventListener("click", function () {
+      let texto = "Pedido Nexus Select:\n", soma = 0;
+      Object.keys(carrinho).forEach(function (i) {
+        const p = produtos[i];
+        texto += "- " + carrinho[i] + "x " + p.nome + "\n";
+        soma += p.preco * carrinho[i];
+      });
+      if (soma > 0) texto += "Total: " + dinheiro(soma);
+      navigator.clipboard.writeText(texto).then(function () {
+        aviso.hidden = false;
+        window.open(DISCORD, "_blank");
+      });
+    });
+
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") fecharCarrinho(); });
+
     mostrar();
+    desenharCarrinho();
   </script>
 </body>
 </html>
