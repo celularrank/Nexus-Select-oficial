@@ -99,13 +99,19 @@
         if (!daCategoria || !bateBusca) return;
         achou = true;
         const preco = p.preco > 0 ? dinheiro(p.preco) : "Consulte o preço";
+        const temEstoque = p.estoque !== undefined;
+        const esgotado = temEstoque && p.estoque < 1;
+        const estoqueTxt = temEstoque ? "<br>Estoque: " + p.estoque : "";
+        const botao = esgotado
+          ? `<span class="botao desativado">Esgotado</span>`
+          : `<button class="botao" data-add="${i}">Adicionar ao carrinho</button>`;
         lista.insertAdjacentHTML("beforeend", `
           <article class="cartao">
             <span class="tag">${p.categoria}</span>
             <h3>${p.nome}</h3>
-            <p class="desc">${p.descricao}</p>
+            <p class="desc">${p.descricao}${estoqueTxt}</p>
             <p class="preco">${preco}</p>
-            <button class="botao" data-add="${i}">Adicionar ao carrinho</button>
+            ${botao}
           </article>`);
       });
       vazio.hidden = achou;
@@ -115,15 +121,19 @@
     lista.addEventListener("click", function (e) {
       const i = e.target.getAttribute("data-add");
       if (i === null) return;
-      carrinho[i] = (carrinho[i] || 0) + 1;
-      salvar();
-      desenharCarrinho();
+      const p = produtos[i];
+      const jaNoCarrinho = carrinho[i] || 0;
+      if (p.estoque === undefined || jaNoCarrinho < p.estoque) {
+        carrinho[i] = jaNoCarrinho + 1;
+        salvar();
+        desenharCarrinho();
+      }
       abrirCarrinho();
     });
 
     /* ---------- Carrinho ---------- */
     let carrinho = {};
-    try { carrinho = JSON.parse(localStorage.getItem("nexus-carrinho")) || {}; } catch (e) { carrinho = {}; }
+    try { carrinho = JSON.parse(localStorage.getItem("nexus-carrinho-v2")) || {}; } catch (e) { carrinho = {}; }
 
     const painel = document.getElementById("carrinho");
     const fundo = document.getElementById("fundo-carrinho");
@@ -131,7 +141,7 @@
     const total = document.getElementById("total-carrinho");
     const aviso = document.getElementById("aviso-copiado");
 
-    function salvar() { localStorage.setItem("nexus-carrinho", JSON.stringify(carrinho)); }
+    function salvar() { localStorage.setItem("nexus-carrinho-v2", JSON.stringify(carrinho)); }
     function abrirCarrinho() { painel.hidden = false; fundo.hidden = false; }
     function fecharCarrinho() { painel.hidden = true; fundo.hidden = true; }
     document.getElementById("abrir-carrinho").addEventListener("click", abrirCarrinho);
@@ -171,7 +181,10 @@
     itens.addEventListener("click", function (e) {
       const mais = e.target.getAttribute("data-mais");
       const menos = e.target.getAttribute("data-menos");
-      if (mais !== null) carrinho[mais]++;
+      if (mais !== null) {
+        const p = produtos[mais];
+        if (p.estoque === undefined || carrinho[mais] < p.estoque) carrinho[mais]++;
+      }
       if (menos !== null) { carrinho[menos]--; if (carrinho[menos] < 1) delete carrinho[menos]; }
       if (mais !== null || menos !== null) { salvar(); desenharCarrinho(); }
     });
