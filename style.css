@@ -1,7 +1,26 @@
-@media (max-width: 560px) { .menu { gap: 12px; font-size: .9rem; } }
+.btn-carrinho { cursor: pointer; font: inherit; font-weight: 600; border: 0; padding: 8px 16px; box-shadow: 0 3px 0 var(--roxo); }
+button.botao { cursor: pointer; font: inherit; font-weight: 600; border: 0; }
 
-.botao.desativado { opacity: .5; box-shadow: none; cursor: default; }
-.botao.desativado:hover { background: var(--ciano); }
+.fundo-carrinho { position: fixed; inset: 0; background: rgba(0, 0, 0, .6); z-index: 30; }
+.carrinho {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 40;
+  width: min(380px, 100%);
+  background: var(--bloco); border-left: 3px solid var(--ciano);
+  padding: 20px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.carrinho[hidden], .fundo-carrinho[hidden] { display: none; }
+.carrinho-topo { display: flex; justify-content: space-between; align-items: center; }
+.carrinho-topo h2 { font-size: 1.4rem; margin: 0; }
+.fechar { background: none; border: 0; color: var(--texto); font-size: 2rem; line-height: 1; cursor: pointer; }
+.item { background: var(--fundo); padding: 14px; border-left: 4px solid var(--roxo); display: grid; gap: 6px; }
+.item span { color: var(--ciano); font-weight: 600; }
+.qtd { display: flex; align-items: center; gap: 12px; }
+.qtd button { width: 32px; height: 32px; border-radius: 6px; border: 2px solid var(--ciano); background: transparent; color: var(--ciano); font-size: 1.2rem; cursor: pointer; }
+.pagar { color: #140a2e !important; background: var(--ciano); text-decoration: none; text-align: center; padding: 8px; border-radius: 6px; font-weight: 600; }
+.pagar.sem-link { background: transparent; color: var(--texto) !important; opacity: .6; border: 1px dashed var(--texto); }
+.total { font-family: "Russo One", Impact, sans-serif; font-size: 1.4rem; color: var(--ciano); }
+.aviso { color: var(--ciano); }
 
 .discord-canto {
   position: fixed;
