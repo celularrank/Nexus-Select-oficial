@@ -51,16 +51,14 @@
         <li><strong>Carrinho</strong>Adicione ao carrinho e confira o total.</li>
         <li><strong>Pague</strong>Pague pelo link, com Pix ou cartão.</li>
         <li><strong>Comprovante</strong>Envie o comprovante pelo nosso Discord.</li>
-        <li><strong>Receba</strong>Depois da confirmação, entregamos o seu pedido.</li>
+        <li><strong>Receba</strong>Entregamos em até 1 hora depois da confirmação do pagamento.</li>
       </ol>
-      <!-- Se quiser, escreva aqui o prazo médio de entrega, mas só o que você cumpre de verdade. -->
     </section>
 
     <section class="secao" id="garantia">
-      <h2>Garantia e suporte</h2>
+      <h2>Garantia</h2>
       <div class="caixa">
-        <p>Se tiver qualquer problema com o seu pedido, abra um ticket aqui no site ou no nosso Discord e a equipe analisa o seu caso.</p>
-        <!-- Quer prometer reembolso ou garantia de 24h? Escreva aqui só o que você vai cumprir de verdade. -->
+        <p><strong>Se o seu pedido não for entregue, devolvemos o valor em até 24 horas.</strong> Para pedir o reembolso, abra um ticket aqui no site ou no nosso Discord.</p>
       </div>
     </section>
 
@@ -75,21 +73,25 @@
     <section class="secao" id="perguntas">
       <h2>Perguntas frequentes</h2>
       <div class="faq">
-        <details>
+        <details open>
           <summary>Como recebo meu pedido?</summary>
-          <p>Depois da confirmação do pagamento, nossa equipe entrega pelo Discord. Abra um ticket e informe o seu usuário do Roblox.</p>
+          <p>Depois da confirmação do pagamento, nossa equipe entrega pelo Discord, em até 1 hora. Abra um ticket e informe o seu usuário do Roblox.</p>
         </details>
-        <details>
+        <details open>
           <summary>Preciso passar minha senha?</summary>
-          <p>Nos serviços, a entrega pode exigir o acesso à conta. Combine tudo pelo ticket do Discord e nunca passe a senha em outro lugar.</p>
+          <p>Depende do serviço. Quando for preciso entrar na conta, isso é combinado antes, pelo ticket. Nunca envie a sua senha fora do ticket, nem para quem não for da nossa equipe.</p>
         </details>
-        <details>
+        <details open>
           <summary>Quais formas de pagamento vocês aceitam?</summary>
           <p>Pix e cartão, pelo link de pagamento de cada produto.</p>
         </details>
-        <details>
+        <details open>
           <summary>Quanto tempo demora a entrega?</summary>
-          <p>Troque este texto pelo prazo real da sua loja.</p>
+          <p>Até 1 hora depois da confirmação do pagamento.</p>
+        </details>
+        <details open>
+          <summary>Como funciona a garantia?</summary>
+          <p>Se o seu pedido não for entregue, devolvemos o valor em até 24 horas. É só abrir um ticket.</p>
         </details>
       </div>
     </section>
@@ -268,9 +270,11 @@
         if (!p || q < 1) return;
         somaQtd += q;
         somaPreco += p.preco * q;
-        const pagar = p.link
+        const pagar = (p.link && q === 1)
           ? `<a class="pagar" href="${p.link}" target="_blank" rel="noopener">Pagar este item</a>`
-          : `<span class="pagar sem-link">Pagamento em breve</span>`;
+          : p.link
+            ? `<span class="pagar sem-link">Mais de 1 unidade: peça pelo Discord</span>`
+            : `<span class="pagar sem-link">Pagamento em breve</span>`;
         html += `
           <div class="item">
             <strong>${p.nome}</strong>
