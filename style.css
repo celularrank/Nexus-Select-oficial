@@ -16,6 +16,7 @@ body {
 }
 h1, h2, h3 { font-family: "Russo One", Impact, sans-serif; font-weight: 400; }
 
+/* ---------- Topo ---------- */
 .topo {
   position: sticky; top: 0; z-index: 10;
   display: flex; justify-content: space-between; align-items: center;
@@ -28,6 +29,7 @@ h1, h2, h3 { font-family: "Russo One", Impact, sans-serif; font-weight: 400; }
 .menu a { color: var(--texto); text-decoration: none; font-weight: 600; }
 .menu a:hover { color: var(--ciano); }
 
+/* ---------- Botões ---------- */
 .botao {
   display: inline-block;
   background: var(--ciano); color: #140a2e;
@@ -38,7 +40,9 @@ h1, h2, h3 { font-family: "Russo One", Impact, sans-serif; font-weight: 400; }
 .botao:hover, .botao:focus-visible { background: #fff; }
 button.botao { cursor: pointer; font: inherit; font-weight: 600; border: 0; }
 .botao.desativado { opacity: .5; box-shadow: none; cursor: default; }
+.botao.desativado:hover { background: var(--ciano); }
 
+/* ---------- Início ---------- */
 .hero {
   text-align: center;
   padding: 90px 20px;
@@ -53,6 +57,27 @@ button.botao { cursor: pointer; font: inherit; font-weight: 600; border: 0; }
 .secao { max-width: 1000px; margin: 0 auto; padding: 50px 20px; }
 .secao h2 { font-size: 1.7rem; margin-bottom: 24px; }
 
+/* ---------- Produtos ---------- */
+.ferramentas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; margin-bottom: 24px; }
+.filtros { display: flex; flex-wrap: wrap; gap: 10px; }
+.filtro {
+  font: inherit; font-weight: 600; cursor: pointer;
+  background: transparent; color: var(--ciano);
+  border: 2px solid var(--ciano); border-radius: 999px;
+  padding: 8px 18px;
+}
+.filtro:hover, .filtro:focus-visible { background: var(--bloco); }
+.filtro.ativo { background: var(--ciano); color: #140a2e; }
+.controles { display: flex; flex-wrap: wrap; gap: 10px; }
+.busca {
+  font: inherit; color: var(--texto);
+  background: var(--bloco); border: 2px solid var(--roxo); border-radius: 8px;
+  padding: 10px 14px; min-width: 200px; flex: 1; max-width: 320px;
+}
+select.busca { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
+.busca:focus-visible { outline: 2px solid var(--ciano); }
+.vazio { opacity: .8; padding: 20px 0; }
+
 .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
 .cartao {
   background: var(--bloco); border-left: 5px solid var(--roxo);
@@ -63,15 +88,42 @@ button.botao { cursor: pointer; font: inherit; font-weight: 600; border: 0; }
 .cartao .desc { opacity: .8; font-size: .95rem; flex: 1; }
 .cartao .preco { font-family: "Russo One", Impact, sans-serif; font-size: 1.5rem; color: var(--ciano); margin: 8px 0; }
 
-.passos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; list-style: none; counter-reset: passo; }
+/* ---------- Como comprar, garantia, perguntas ---------- */
+.passos { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; list-style: none; counter-reset: passo; }
 .passos li { background: var(--bloco); padding: 20px; counter-increment: passo; }
 .passos li::before { content: counter(passo); display: block; font-family: "Russo One", Impact, sans-serif; font-size: 2rem; color: var(--roxo); }
 .passos strong { display: block; margin-bottom: 4px; }
 
-footer { text-align: center; padding: 30px 20px; font-size: .85rem; opacity: .75; border-top: 1px solid var(--bloco); }
+.caixa { background: var(--bloco); border-left: 5px solid var(--ciano); padding: 20px; max-width: 700px; }
 
-@media (max-width: 560px) { .menu { gap: 12px; font-size: .9rem; } }
+.faq { display: grid; gap: 10px; max-width: 700px; }
+.faq details { background: var(--bloco); border-left: 5px solid var(--roxo); padding: 14px 18px; }
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq summary:focus-visible { outline: 2px solid var(--ciano); }
+.faq details[open] summary { color: var(--ciano); margin-bottom: 8px; }
+.faq p { opacity: .85; }
 
+/* ---------- Ticket ---------- */
+.ticket { display: grid; gap: 14px; max-width: 600px; }
+.ticket label { display: grid; gap: 6px; font-weight: 600; }
+.ticket input, .ticket select, .ticket textarea {
+  font: inherit; color: var(--texto);
+  background: var(--bloco); border: 2px solid var(--roxo);
+  border-radius: 8px; padding: 10px 14px;
+}
+.ticket input:focus-visible, .ticket select:focus-visible, .ticket textarea:focus-visible { outline: 2px solid var(--ciano); }
+.ticket .botao { justify-self: start; }
+.ticket .isca { position: absolute; left: -9999px; }
+.ticket .nota { font-size: .85rem; opacity: .7; }
+
+/* ---------- Rodapé ---------- */
+footer { text-align: center; padding: 30px 20px; font-size: .85rem; opacity: .85; border-top: 1px solid var(--bloco); }
+.rodape { padding-bottom: 90px; }
+.links-rodape { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: center; margin-bottom: 14px; }
+.links-rodape a { color: var(--ciano); text-decoration: none; font-weight: 600; }
+.links-rodape a:hover { text-decoration: underline; }
+
+/* ---------- Botão do Discord no canto ---------- */
 .discord-canto {
   position: fixed;
   right: 16px;
@@ -87,24 +139,7 @@ footer { text-align: center; padding: 30px 20px; font-size: .85rem; opacity: .75
 }
 .discord-canto:hover, .discord-canto:focus-visible { background: #7983f5; }
 
-.ferramentas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; margin-bottom: 24px; }
-.filtros { display: flex; flex-wrap: wrap; gap: 10px; }
-.filtro {
-  font: inherit; font-weight: 600; cursor: pointer;
-  background: transparent; color: var(--ciano);
-  border: 2px solid var(--ciano); border-radius: 999px;
-  padding: 8px 18px;
-}
-.filtro:hover, .filtro:focus-visible { background: var(--bloco); }
-.filtro.ativo { background: var(--ciano); color: #140a2e; }
-.busca {
-  font: inherit; color: var(--texto);
-  background: var(--bloco); border: 2px solid var(--roxo); border-radius: 8px;
-  padding: 10px 14px; min-width: 200px; flex: 1; max-width: 320px;
-}
-.busca:focus-visible { outline: 2px solid var(--ciano); }
-.vazio { opacity: .8; padding: 20px 0; }
-
+/* ---------- Carrinho ---------- */
 .btn-carrinho { cursor: pointer; font: inherit; font-weight: 600; border: 0; padding: 8px 16px; box-shadow: 0 3px 0 var(--roxo); }
 
 .fundo-carrinho { position: fixed; inset: 0; background: rgba(0, 0, 0, .6); z-index: 30; }
@@ -127,19 +162,9 @@ footer { text-align: center; padding: 30px 20px; font-size: .85rem; opacity: .75
 .pagar.sem-link { background: transparent; color: var(--texto) !important; opacity: .6; border: 1px dashed var(--texto); }
 .total { font-family: "Russo One", Impact, sans-serif; font-size: 1.4rem; color: var(--ciano); }
 .aviso { color: var(--ciano); }
-.controles { display: flex; flex-wrap: wrap; gap: 10px; }
-select.busca { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 
-.caixa { background: var(--bloco); border-left: 5px solid var(--ciano); padding: 20px; max-width: 700px; }
-
-.faq { display: grid; gap: 10px; max-width: 700px; }
-.faq details { background: var(--bloco); border-left: 5px solid var(--roxo); padding: 14px 18px; }
-.faq summary { cursor: pointer; font-weight: 600; }
-.faq summary:focus-visible { outline: 2px solid var(--ciano); }
-.faq details[open] summary { color: var(--ciano); margin-bottom: 8px; }
-.faq p { opacity: .85; }
-
-.rodape { padding-bottom: 90px; }
-.links-rodape { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: center; margin-bottom: 14px; }
-.links-rodape a { color: var(--ciano); text-decoration: none; font-weight: 600; }
-.links-rodape a:hover { text-decoration: underline; }
+/* ---------- Celular ---------- */
+@media (max-width: 560px) {
+  .topo { flex-wrap: wrap; gap: 8px; }
+  .menu { gap: 12px; font-size: .9rem; }
+}
