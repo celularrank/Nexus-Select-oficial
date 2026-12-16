@@ -5,13 +5,13 @@ const DISCORD = "https://discord.gg/fTtDgnXFF";
 // link: cole aqui o link de pagamento do produto.
 const produtos = [
   // ---------- Contas ----------
-  { nome: "Conta Aleatória", categoria: "Contas", descricao: "Conta aleatória.", preco: 5, estoque: 6, link: "" },
-  { nome: "Conta Sea 2", categoria: "Contas", descricao: "Conta que já está no Sea 2.", preco: 3.4, estoque: 5, link: "" },
-  { nome: "Conta Sea 3", categoria: "Contas", descricao: "Conta que já está no Sea 3.", preco: 6, estoque: 5, link: "" },
-  { nome: "Conta Max 2800", categoria: "Contas", descricao: "Conta no level máximo, 2800.", preco: 7.2, estoque: 0, link: "" },
+  { nome: "Conta Aleatória", categoria: "Contas", descricao: "Level aleatório. Pode vir espada (não das perfeitas) e fruta Dragon, Yeti, Hellfire ou Dough.", preco: 5, estoque: 6, link: "" },
+  { nome: "Conta Sea 2", categoria: "Contas", descricao: "Level de 700 a 1500. Pode vir com fruta e com Electric Claw ou Sharkman Karate.", preco: 3.4, estoque: 5, link: "" },
+  { nome: "Conta Sea 3", categoria: "Contas", descricao: "Level de 1500 a 2600. Pode vir com SuperHuman. Espada, fruta e raça: 50% de chance de vir.", preco: 6, estoque: 5, link: "" },
+  { nome: "Conta Max 2800", categoria: "Contas", descricao: "Godhuman 100%. Sanguine Art 50%. Espada, fruta, raça, fragmentos e Beli: 90% de chance de vir.", preco: 7.2, estoque: 0, link: "" },
 
   // ---------- Frutas ----------
-  { nome: "Fruta Mítica e Lendária", categoria: "Frutas", descricao: "Fruta mítica ou lendária.", preco: 6.3, estoque: 5, link: "" },
+  { nome: "Fruta Mítica e Lendária", categoria: "Frutas", descricao: "Fruta sorteada: pode ser qualquer fruta mítica ou lendária. Não dá para escolher.", preco: 6.3, estoque: 5, link: "" },
 
   // ---------- Estilos de luta ----------
   { nome: "SuperHuman", categoria: "Estilos de luta", descricao: "Estilo de luta SuperHuman.", preco: 8, link: "" },
