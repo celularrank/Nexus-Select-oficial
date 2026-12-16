@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nexus Select | Loja de Blox Fruits</title>
+<meta name="description" content="Nexus Select: contas, frutas e serviços de Blox Fruits. Escolha o produto, adicione ao carrinho e compre direto no site.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍇</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -28,7 +30,14 @@
       <h2>Produtos</h2>
       <div class="ferramentas">
         <div class="filtros" id="filtros"></div>
-        <input class="busca" id="busca" type="search" placeholder="Buscar produto" aria-label="Buscar produto">
+        <div class="controles">
+          <input class="busca" id="busca" type="search" placeholder="Buscar produto" aria-label="Buscar produto">
+          <select class="busca" id="ordem" aria-label="Ordenar por preço">
+            <option value="">Ordenar</option>
+            <option value="menor">Menor preço</option>
+            <option value="maior">Maior preço</option>
+          </select>
+        </div>
       </div>
       <div class="grade" id="lista-produtos"></div>
       <p class="vazio" id="vazio" hidden>Nenhum produto encontrado. Tente outro nome ou categoria.</p>
@@ -37,15 +46,78 @@
     <section class="secao" id="como-comprar">
       <h2>Como comprar</h2>
       <ol class="passos">
-        <li><strong>Escolha</strong>Adicione os produtos ao carrinho.</li>
-        <li><strong>Pague</strong>No carrinho, pague cada item pelo link, com Pix ou cartão.</li>
-        <li><strong>Receba</strong>Depois da confirmação do pagamento, entregamos o seu pedido.</li>
+        <li><strong>Escolha</strong>Veja os produtos e encontre o que você quer.</li>
+        <li><strong>Carrinho</strong>Adicione ao carrinho e confira o total.</li>
+        <li><strong>Pague</strong>Pague pelo link, com Pix ou cartão.</li>
+        <li><strong>Comprovante</strong>Envie o comprovante pelo nosso Discord.</li>
+        <li><strong>Receba</strong>Depois da confirmação, entregamos o seu pedido.</li>
       </ol>
-      <p style="margin-top:16px;opacity:.8">Prefere comprar pelo Discord? Use o botão no canto da tela.</p>
+      <!-- Se quiser, escreva aqui o prazo médio de entrega, mas só o que você cumpre de verdade. -->
     </section>
+
+    <section class="secao" id="garantia">
+      <h2>Garantia e suporte</h2>
+      <div class="caixa">
+        <p>Se tiver qualquer problema com o seu pedido, abra um ticket no nosso Discord e a equipe analisa o seu caso.</p>
+        <!-- Quer prometer reembolso ou garantia de 24h? Escreva aqui só o que você vai cumprir de verdade. -->
+      </div>
+    </section>
+
+    <section class="secao" id="sobre">
+      <h2>Sobre a loja</h2>
+      <div class="caixa">
+        <p>A Nexus Select é uma loja de Blox Fruits com contas, frutas e serviços. O atendimento é feito pelo nosso Discord.</p>
+        <!-- Aqui você pode contar há quanto tempo vende e quantos pedidos já entregou. -->
+      </div>
+    </section>
+
+    <section class="secao" id="perguntas">
+      <h2>Perguntas frequentes</h2>
+      <div class="faq">
+        <details>
+          <summary>Como recebo meu pedido?</summary>
+          <p>Depois da confirmação do pagamento, nossa equipe entrega pelo Discord. Abra um ticket e informe o seu usuário do Roblox.</p>
+        </details>
+        <details>
+          <summary>Preciso passar minha senha?</summary>
+          <p>Nos serviços, a entrega pode exigir o acesso à conta. Combine tudo pelo ticket do Discord e nunca passe a senha em outro lugar.</p>
+        </details>
+        <details>
+          <summary>Quais formas de pagamento vocês aceitam?</summary>
+          <p>Pix e cartão, pelo link de pagamento de cada produto.</p>
+        </details>
+        <details>
+          <summary>Quanto tempo demora a entrega?</summary>
+          <p>Troque este texto pelo prazo real da sua loja.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Avaliações: quando tiver prints ou comentários reais de clientes (com permissão deles),
+         tire as marcas de comentário abaixo e troque os textos.
+    <section class="secao" id="avaliacoes">
+      <h2>Avaliações de clientes</h2>
+      <div class="grade">
+        <article class="cartao">
+          <p class="desc">"Comentário real do cliente."</p>
+          <strong>Nome do cliente</strong>
+        </article>
+      </div>
+    </section>
+    -->
   </main>
 
-  <footer>Nexus Select não é afiliada à Roblox nem ao Blox Fruits.</footer>
+  <footer class="rodape">
+    <nav class="links-rodape">
+      <a href="#produtos">Produtos</a>
+      <a href="#como-comprar">Como comprar</a>
+      <a href="#garantia">Garantia</a>
+      <a href="#perguntas">Perguntas</a>
+      <a id="link-discord-rodape" href="#" target="_blank" rel="noopener">Discord</a>
+      <!-- WhatsApp, se tiver: <a href="https://wa.me/55DDDNUMERO" target="_blank" rel="noopener">WhatsApp</a> -->
+    </nav>
+    <p>Nexus Select não é afiliada à Roblox nem ao Blox Fruits.</p>
+  </footer>
 
   <div class="fundo-carrinho" id="fundo-carrinho" hidden></div>
   <aside class="carrinho" id="carrinho" aria-label="Carrinho" hidden>
@@ -64,10 +136,12 @@
   <script src="produtos.js"></script>
   <script>
     document.getElementById("btn-discord").href = DISCORD;
+    document.getElementById("link-discord-rodape").href = DISCORD;
 
     const lista = document.getElementById("lista-produtos");
     const filtros = document.getElementById("filtros");
     const busca = document.getElementById("busca");
+    const ordem = document.getElementById("ordem");
     const vazio = document.getElementById("vazio");
     let categoriaAtual = "Todos";
 
@@ -93,7 +167,13 @@
       const termo = busca.value.trim().toLowerCase();
       lista.innerHTML = "";
       let achou = false;
-      produtos.forEach(function (p, i) {
+
+      const indices = produtos.map(function (p, i) { return i; });
+      if (ordem.value === "menor") indices.sort(function (a, b) { return produtos[a].preco - produtos[b].preco; });
+      if (ordem.value === "maior") indices.sort(function (a, b) { return produtos[b].preco - produtos[a].preco; });
+
+      indices.forEach(function (i) {
+        const p = produtos[i];
         const daCategoria = categoriaAtual === "Todos" || p.categoria === categoriaAtual;
         const bateBusca = (p.nome + " " + p.descricao).toLowerCase().includes(termo);
         if (!daCategoria || !bateBusca) return;
@@ -117,6 +197,7 @@
       vazio.hidden = achou;
     }
     busca.addEventListener("input", mostrar);
+    ordem.addEventListener("change", mostrar);
 
     lista.addEventListener("click", function (e) {
       const i = e.target.getAttribute("data-add");
