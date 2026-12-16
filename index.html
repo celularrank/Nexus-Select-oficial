@@ -15,6 +15,7 @@
     <div class="menu">
       <a href="#produtos">Produtos</a>
       <a href="#como-comprar">Como comprar</a>
+      <a href="#ticket">Ticket</a>
       <button class="botao btn-carrinho" id="abrir-carrinho">Carrinho (<span id="qtd-carrinho">0</span>)</button>
     </div>
   </nav>
@@ -58,7 +59,7 @@
     <section class="secao" id="garantia">
       <h2>Garantia e suporte</h2>
       <div class="caixa">
-        <p>Se tiver qualquer problema com o seu pedido, abra um ticket no nosso Discord e a equipe analisa o seu caso.</p>
+        <p>Se tiver qualquer problema com o seu pedido, abra um ticket aqui no site ou no nosso Discord e a equipe analisa o seu caso.</p>
         <!-- Quer prometer reembolso ou garantia de 24h? Escreva aqui só o que você vai cumprir de verdade. -->
       </div>
     </section>
@@ -66,7 +67,7 @@
     <section class="secao" id="sobre">
       <h2>Sobre a loja</h2>
       <div class="caixa">
-        <p>A Nexus Select é uma loja de Blox Fruits com contas, frutas e serviços. O atendimento é feito pelo nosso Discord.</p>
+        <p>A Nexus Select é uma loja de Blox Fruits com contas, frutas e serviços. O atendimento é feito pelo nosso Discord e pelo ticket do site.</p>
         <!-- Aqui você pode contar há quanto tempo vende e quantos pedidos já entregou. -->
       </div>
     </section>
@@ -93,6 +94,35 @@
       </div>
     </section>
 
+    <section class="secao" id="ticket">
+      <h2>Abrir ticket</h2>
+      <form class="ticket" id="form-ticket" action="https://formspree.io/f/SEU-ID" method="POST">
+        <label>Seu nome
+          <input name="nome" required>
+        </label>
+        <label>Usuário do Roblox
+          <input name="roblox">
+        </label>
+        <label>Seu contato (Discord ou WhatsApp)
+          <input name="contato" required>
+        </label>
+        <label>Assunto
+          <select name="assunto">
+            <option>Dúvida sobre produto</option>
+            <option>Problema com pedido</option>
+            <option>Outro</option>
+          </select>
+        </label>
+        <label>Mensagem
+          <textarea name="mensagem" rows="5" required></textarea>
+        </label>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="isca">
+        <button class="botao" type="submit">Enviar ticket</button>
+        <p class="aviso" id="msg-ticket" hidden></p>
+        <p class="nota">Usamos esses dados só para responder ao seu ticket.</p>
+      </form>
+    </section>
+
     <!-- Avaliações: quando tiver prints ou comentários reais de clientes (com permissão deles),
          tire as marcas de comentário abaixo e troque os textos.
     <section class="secao" id="avaliacoes">
@@ -113,6 +143,7 @@
       <a href="#como-comprar">Como comprar</a>
       <a href="#garantia">Garantia</a>
       <a href="#perguntas">Perguntas</a>
+      <a href="#ticket">Ticket</a>
       <a id="link-discord-rodape" href="#" target="_blank" rel="noopener">Discord</a>
       <!-- WhatsApp, se tiver: <a href="https://wa.me/55DDDNUMERO" target="_blank" rel="noopener">WhatsApp</a> -->
     </nav>
@@ -285,6 +316,29 @@
     });
 
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") fecharCarrinho(); });
+
+    /* ---------- Ticket ---------- */
+    const formTicket = document.getElementById("form-ticket");
+    const msgTicket = document.getElementById("msg-ticket");
+    formTicket.addEventListener("submit", function (e) {
+      e.preventDefault();
+      msgTicket.hidden = false;
+      msgTicket.textContent = "Enviando...";
+      fetch(formTicket.action, {
+        method: "POST",
+        body: new FormData(formTicket),
+        headers: { Accept: "application/json" }
+      }).then(function (r) {
+        if (r.ok) {
+          formTicket.reset();
+          msgTicket.textContent = "Ticket enviado! Vamos responder pelo contato que você informou.";
+        } else {
+          msgTicket.textContent = "Não deu para enviar. Tente de novo ou fale pelo Discord.";
+        }
+      }).catch(function () {
+        msgTicket.textContent = "Sem conexão. Tente de novo ou fale pelo Discord.";
+      });
+    });
 
     mostrar();
     desenharCarrinho();
