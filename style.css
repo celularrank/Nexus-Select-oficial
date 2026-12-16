@@ -127,3 +127,19 @@ footer { text-align: center; padding: 30px 20px; font-size: .85rem; opacity: .75
 .pagar.sem-link { background: transparent; color: var(--texto) !important; opacity: .6; border: 1px dashed var(--texto); }
 .total { font-family: "Russo One", Impact, sans-serif; font-size: 1.4rem; color: var(--ciano); }
 .aviso { color: var(--ciano); }
+.controles { display: flex; flex-wrap: wrap; gap: 10px; }
+select.busca { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
+
+.caixa { background: var(--bloco); border-left: 5px solid var(--ciano); padding: 20px; max-width: 700px; }
+
+.faq { display: grid; gap: 10px; max-width: 700px; }
+.faq details { background: var(--bloco); border-left: 5px solid var(--roxo); padding: 14px 18px; }
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq summary:focus-visible { outline: 2px solid var(--ciano); }
+.faq details[open] summary { color: var(--ciano); margin-bottom: 8px; }
+.faq p { opacity: .85; }
+
+.rodape { padding-bottom: 90px; }
+.links-rodape { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: center; margin-bottom: 14px; }
+.links-rodape a { color: var(--ciano); text-decoration: none; font-weight: 600; }
+.links-rodape a:hover { text-decoration: underline; }
