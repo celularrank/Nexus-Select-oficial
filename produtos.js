@@ -1,4 +1,4 @@
-const DISCORD = "https://discord.gg/YpXHsgPTb";
+const DISCORD = "https://discord.gg/fTtDgnXFF";
 
 // estoque: quantidade disponível. Se for 0, aparece "Esgotado".
 // Produtos sem a palavra estoque (os serviços) não têm limite.
