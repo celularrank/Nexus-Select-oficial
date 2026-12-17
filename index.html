@@ -14,7 +14,7 @@
     <a class="logo" href="#inicio">Nexus Select</a>
     <div class="menu">
       <a href="#produtos">Produtos</a>
-      <a href="#como-comprar">Como comprar</a>
+      <a href="#pagamento">Pagamento</a>
       <a href="#ticket">Ticket</a>
       <button class="botao btn-carrinho" id="abrir-carrinho">Carrinho (<span id="qtd-carrinho">0</span>)</button>
     </div>
@@ -29,6 +29,8 @@
   <main>
     <section class="secao" id="produtos">
       <h2>Produtos</h2>
+      <div class="jogos" id="jogos"></div>
+      <p class="nota-jogo" id="nota-jogo" hidden></p>
       <div class="ferramentas">
         <div class="filtros" id="filtros"></div>
         <div class="controles">
@@ -49,10 +51,30 @@
       <ol class="passos">
         <li><strong>Escolha</strong>Veja os produtos e encontre o que você quer.</li>
         <li><strong>Carrinho</strong>Adicione ao carrinho e confira o total.</li>
-        <li><strong>Pague</strong>Pague pelo link, com Pix ou cartão.</li>
+        <li><strong>Pague</strong>Pague por Pix ou pelo link do produto, com cartão.</li>
         <li><strong>Comprovante</strong>Envie o comprovante pelo nosso Discord.</li>
         <li><strong>Receba</strong>Entregamos em até 1 hora depois da confirmação do pagamento.</li>
       </ol>
+    </section>
+
+    <section class="secao" id="pagamento">
+      <h2>Pagamento</h2>
+      <div class="pag-grade">
+        <div class="caixa">
+          <h3>Pix</h3>
+          <p>Faça o Pix para a chave abaixo e envie o comprovante no ticket ou no Discord.</p>
+          <div class="chave-pix">
+            <code id="chave-pix">432403f9-7393-4c30-8cac-3e11608849f6</code>
+            <button class="botao" id="copiar-pix" type="button">Copiar chave</button>
+          </div>
+          <p class="aviso" id="aviso-pix" hidden>Chave copiada!</p>
+          <p class="nota">Confira os dados do recebedor antes de confirmar o Pix.</p>
+        </div>
+        <div class="caixa">
+          <h3>Cartão ou link de pagamento</h3>
+          <p>Adicione o produto ao carrinho e toque em "Pagar este item" para pagar pelo link, com cartão ou Pix.</p>
+        </div>
+      </div>
     </section>
 
     <section class="secao" id="garantia">
@@ -83,7 +105,7 @@
         </details>
         <details open>
           <summary>Quais formas de pagamento vocês aceitam?</summary>
-          <p>Pix e cartão, pelo link de pagamento de cada produto.</p>
+          <p>Pix, pela chave da loja, ou cartão e Pix pelo link de pagamento de cada produto.</p>
         </details>
         <details open>
           <summary>Quanto tempo demora a entrega?</summary>
@@ -143,6 +165,7 @@
     <nav class="links-rodape">
       <a href="#produtos">Produtos</a>
       <a href="#como-comprar">Como comprar</a>
+      <a href="#pagamento">Pagamento</a>
       <a href="#garantia">Garantia</a>
       <a href="#perguntas">Perguntas</a>
       <a href="#ticket">Ticket</a>
@@ -160,6 +183,7 @@
     </div>
     <div id="itens-carrinho"></div>
     <p class="total" id="total-carrinho"></p>
+    <a class="botao" id="ir-pagamento" href="pagamento.html">Pagar por Pix</a>
     <button class="botao" id="copiar-pedido">Copiar pedido para o Discord</button>
     <p class="aviso" id="aviso-copiado" hidden>Pedido copiado! Cole no seu ticket do Discord.</p>
   </aside>
@@ -167,6 +191,7 @@
   <a class="discord-canto" id="btn-discord" href="#" target="_blank" rel="noopener">Comprar pelo Discord</a>
 
   <script src="produtos.js"></script>
+  <script src="robux.js"></script>
   <script>
     document.getElementById("btn-discord").href = DISCORD;
     document.getElementById("link-discord-rodape").href = DISCORD;
@@ -176,29 +201,67 @@
     const busca = document.getElementById("busca");
     const ordem = document.getElementById("ordem");
     const vazio = document.getElementById("vazio");
+    const notaJogo = document.getElementById("nota-jogo");
     let categoriaAtual = "Todos";
+
+    // Aviso que aparece embaixo das abas de cada jogo (opcional)
+    const notasJogo = {
+      "Roblox": "Robux por código: você recebe um código para resgatar no Roblox, e os Robux caem na sua conta. Enviado depois da confirmação do pagamento."
+    };
 
     function dinheiro(v) {
       return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
     }
 
-    /* ---------- Produtos ---------- */
-    const categorias = ["Todos"].concat(Array.from(new Set(produtos.map(function (p) { return p.categoria; }))));
-    categorias.forEach(function (nome) {
-      const b = document.createElement("button");
-      b.className = "filtro" + (nome === categoriaAtual ? " ativo" : "");
-      b.textContent = nome;
-      b.addEventListener("click", function () {
-        categoriaAtual = nome;
-        document.querySelectorAll(".filtro").forEach(function (x) { x.classList.toggle("ativo", x === b); });
-        mostrar();
-      });
-      filtros.appendChild(b);
-    });
+    /* ---------- Jogos e categorias ---------- */
+    function jogoDe(p) { return p.jogo || "Blox Fruits"; }
+    const jogos = Array.from(new Set(produtos.map(jogoDe)));
+    let jogoAtual = jogos[0];
+    const jogosBox = document.getElementById("jogos");
 
+    function desenharJogos() {
+      jogosBox.innerHTML = "";
+      jogos.forEach(function (nome) {
+        const b = document.createElement("button");
+        b.className = "jogo" + (nome === jogoAtual ? " ativo" : "");
+        b.textContent = nome;
+        b.addEventListener("click", function () {
+          jogoAtual = nome;
+          categoriaAtual = "Todos";
+          desenharJogos();
+          desenharFiltros();
+          mostrar();
+        });
+        jogosBox.appendChild(b);
+      });
+    }
+
+    function desenharFiltros() {
+      filtros.innerHTML = "";
+      const cats = ["Todos"].concat(Array.from(new Set(
+        produtos.filter(function (p) { return jogoDe(p) === jogoAtual; })
+                .map(function (p) { return p.categoria; })
+      )));
+      cats.forEach(function (nome) {
+        const b = document.createElement("button");
+        b.className = "filtro" + (nome === categoriaAtual ? " ativo" : "");
+        b.textContent = nome;
+        b.addEventListener("click", function () {
+          categoriaAtual = nome;
+          desenharFiltros();
+          mostrar();
+        });
+        filtros.appendChild(b);
+      });
+    }
+
+    /* ---------- Produtos ---------- */
     function mostrar() {
       const termo = busca.value.trim().toLowerCase();
       lista.innerHTML = "";
+      lista.classList.toggle("grade-robux", jogoAtual === "Roblox");
+      notaJogo.textContent = notasJogo[jogoAtual] || "";
+      notaJogo.hidden = !notasJogo[jogoAtual];
       let achou = false;
 
       const indices = produtos.map(function (p, i) { return i; });
@@ -207,6 +270,7 @@
 
       indices.forEach(function (i) {
         const p = produtos[i];
+        if (jogoDe(p) !== jogoAtual) return;
         const daCategoria = categoriaAtual === "Todos" || p.categoria === categoriaAtual;
         const bateBusca = (p.nome + " " + p.descricao).toLowerCase().includes(termo);
         if (!daCategoria || !bateBusca) return;
@@ -214,6 +278,29 @@
         const preco = p.preco > 0 ? dinheiro(p.preco) : "Consulte o preço";
         const temEstoque = p.estoque !== undefined;
         const esgotado = temEstoque && p.estoque < 1;
+
+        if (p.robux) {
+          const botaoR = esgotado
+            ? `<span class="botao desativado">Esgotado</span>`
+            : `<button class="botao" data-add="${i}">Adicionar</button>`;
+          lista.insertAdjacentHTML("beforeend", `
+            <article class="robux-card">
+              <div class="robux-topo">
+                <svg class="moeda" viewBox="0 0 40 40" aria-hidden="true">
+                  <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="#f4b73a" stroke="#c98a10" stroke-width="2"/>
+                  <rect x="14" y="14" width="12" height="12" rx="2" fill="#a96f0b"/>
+                </svg>
+                <div>
+                  <strong class="robux-qtd">${p.robux}</strong>
+                  <span class="robux-rotulo">ROBUX</span>
+                </div>
+              </div>
+              <p class="robux-preco">${preco}</p>
+              ${botaoR}
+            </article>`);
+          return;
+        }
+
         const estoqueTxt = temEstoque ? "<br>Estoque: " + p.estoque : "";
         const botao = esgotado
           ? `<span class="botao desativado">Esgotado</span>`
@@ -260,6 +347,7 @@
     function fecharCarrinho() { painel.hidden = true; fundo.hidden = true; }
     document.getElementById("abrir-carrinho").addEventListener("click", abrirCarrinho);
     document.getElementById("fechar-carrinho").addEventListener("click", fecharCarrinho);
+    document.getElementById("ir-pagamento").addEventListener("click", fecharCarrinho);
     fundo.addEventListener("click", fecharCarrinho);
 
     function desenharCarrinho() {
@@ -291,6 +379,7 @@
       total.textContent = somaQtd ? "Total: " + dinheiro(somaPreco) : "";
       document.getElementById("qtd-carrinho").textContent = somaQtd;
       document.getElementById("copiar-pedido").hidden = !somaQtd;
+      document.getElementById("ir-pagamento").hidden = !somaQtd;
       aviso.hidden = true;
     }
 
@@ -321,6 +410,14 @@
 
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") fecharCarrinho(); });
 
+    /* ---------- Pix ---------- */
+    const avisoPix = document.getElementById("aviso-pix");
+    document.getElementById("copiar-pix").addEventListener("click", function () {
+      navigator.clipboard.writeText(document.getElementById("chave-pix").textContent).then(function () {
+        avisoPix.hidden = false;
+      });
+    });
+
     /* ---------- Ticket ---------- */
     const formTicket = document.getElementById("form-ticket");
     const msgTicket = document.getElementById("msg-ticket");
@@ -344,6 +441,8 @@
       });
     });
 
+    desenharJogos();
+    desenharFiltros();
     mostrar();
     desenharCarrinho();
   </script>
