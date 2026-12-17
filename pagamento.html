@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagamento | Nexus Select</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍇</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="topo">
+    <a class="logo" href="index.html">Nexus Select</a>
+    <div class="menu">
+      <a href="index.html#produtos">Voltar à loja</a>
+    </div>
+  </nav>
+
+  <main class="secao">
+    <h2>Seu pedido</h2>
+    <div id="pedido" style="margin-bottom:36px"></div>
+
+    <h2>Pagar com Pix</h2>
+    <div class="caixa" style="margin-bottom:36px">
+      <ol style="display:grid;gap:8px;padding-left:20px;margin-bottom:16px">
+        <li>Copie a chave Pix abaixo e faça o pagamento no app do seu banco.</li>
+        <li>Envie o comprovante com o seu usuário do Roblox no Discord ou no ticket.</li>
+        <li>Depois da confirmação do pagamento, entregamos em até 1 hora.</li>
+      </ol>
+      <div class="chave-pix">
+        <code id="chave-pix">432403f9-7393-4c30-8cac-3e11608849f6</code>
+        <button class="botao" id="copiar-pix" type="button">Copiar chave</button>
+      </div>
+      <p class="aviso" id="aviso-pix" hidden>Chave copiada!</p>
+      <p class="nota" style="margin-top:12px">Confira os dados do recebedor antes de confirmar o Pix.</p>
+    </div>
+
+    <h2>Depois de pagar</h2>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px">
+      <a class="botao" id="link-discord" href="#" target="_blank" rel="noopener">Enviar comprovante no Discord</a>
+      <a class="botao" href="index.html#ticket">Abrir ticket</a>
+      <button class="botao" id="copiar-pedido" type="button" hidden>Copiar pedido</button>
+    </div>
+    <p class="aviso" id="aviso-pedido" hidden>Pedido copiado! Cole no Discord junto com o comprovante.</p>
+
+    <div class="caixa">
+      <p><strong>Garantia:</strong> se o seu pedido não for entregue, devolvemos o valor em até 24 horas.</p>
+    </div>
+  </main>
+
+  <script src="produtos.js"></script>
+  <script>
+    document.getElementById("link-discord").href = DISCORD;
+
+    function dinheiro(v) {
+      return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    let carrinho = {};
+    try { carrinho = JSON.parse(localStorage.getItem("nexus-carrinho-v2")) || {}; } catch (e) { carrinho = {}; }
+
+    let soma = 0, qtd = 0, html = "", texto = "Pedido Nexus Select:\n";
+    Object.keys(carrinho).forEach(function (i) {
+      const p = produtos[i];
+      const q = carrinho[i];
+      if (!p || q < 1) return;
+      qtd += q;
+      soma += p.preco * q;
+      texto += "- " + q + "x " + p.nome + "\n";
+      const cartao = (p.link && q === 1)
+        ? `<a class="pagar" href="${p.link}" target="_blank" rel="noopener">Pagar este item no cartão</a>`
+        : "";
+      html += `
+        <div class="item" style="margin-bottom:10px">
+          <strong>${q}x ${p.nome}</strong>
+          <span>${p.preco > 0 ? dinheiro(p.preco * q) : "Consulte o preço"}</span>
+          ${cartao}
+        </div>`;
+    });
+
+    const pedido = document.getElementById("pedido");
+    if (qtd === 0) {
+      pedido.innerHTML = '<p class="vazio">Seu carrinho está vazio. <a href="index.html#produtos" style="color:var(--ciano)">Volte à loja</a> para escolher um produto.</p>';
+    } else {
+      pedido.innerHTML = html + '<p class="total">Total a pagar: ' + dinheiro(soma) + '</p>';
+      if (soma > 0) texto += "Total: " + dinheiro(soma);
+      document.getElementById("copiar-pedido").hidden = false;
+    }
+
+    document.getElementById("copiar-pix").addEventListener("click", function () {
+      navigator.clipboard.writeText(document.getElementById("chave-pix").textContent).then(function () {
+        document.getElementById("aviso-pix").hidden = false;
+      });
+    });
+
+    document.getElementById("copiar-pedido").addEventListener("click", function () {
+      navigator.clipboard.writeText(texto).then(function () {
+        document.getElementById("aviso-pedido").hidden = false;
+      });
+    });
+  </script>
+</body>
+</html>
