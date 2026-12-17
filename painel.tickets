@@ -1,0 +1,74 @@
+create table tickets (
+  id uuid primary key default gen_random_uuid(),
+  token uuid not null default gen_random_uuid(),
+  codigo text not null unique,
+  nome text not null,
+  roblox text,
+  contato text not null,
+  assunto text,
+  status text not null default 'aberto',
+  criado_em timestamptz not null default now()
+);
+
+create table mensagens (
+  id bigint generated always as identity primary key,
+  ticket_id uuid not null references tickets(id) on delete cascade,
+  autor text not null check (autor in ('cliente','loja')),
+  texto text not null,
+  criado_em timestamptz not null default now()
+);
+
+alter table tickets enable row level security;
+alter table mensagens enable row level security;
+
+-- Só você (pelo e-mail) lê e escreve direto nas tabelas.
+create policy "admin tickets" on tickets for all to authenticated
+  using ((auth.jwt() ->> 'email') = 'SEU-EMAIL-ADMIN')
+  with check ((auth.jwt() ->> 'email') = 'SEU-EMAIL-ADMIN');
+create policy "admin mensagens" on mensagens for all to authenticated
+  using ((auth.jwt() ->> 'email') = 'SEU-EMAIL-ADMIN')
+  with check ((auth.jwt() ->> 'email') = 'SEU-EMAIL-ADMIN');
+
+-- O cliente só entra por estas 3 funções, usando o token do próprio ticket.
+create or replace function abrir_ticket(p_nome text, p_roblox text, p_contato text, p_assunto text, p_mensagem text)
+returns table(out_codigo text, out_token uuid)
+language plpgsql security definer set search_path = public as $$
+declare novo tickets;
+begin
+  if length(trim(coalesce(p_nome,''))) = 0 or length(trim(coalesce(p_contato,''))) = 0 or length(trim(coalesce(p_mensagem,''))) = 0 then
+    raise exception 'campos obrigatorios';
+  end if;
+  if length(p_nome) > 100 or length(p_contato) > 100 or length(coalesce(p_roblox,'')) > 100 or length(p_mensagem) > 2000 then
+    raise exception 'texto muito grande';
+  end if;
+  insert into tickets (codigo, nome, roblox, contato, assunto)
+  values (upper(substr(md5(random()::text || clock_timestamp()::text), 1, 6)),
+          trim(p_nome), nullif(trim(coalesce(p_roblox,'')), ''), trim(p_contato), left(coalesce(p_assunto,''), 60))
+  returning * into novo;
+  insert into mensagens (ticket_id, autor, texto) values (novo.id, 'cliente', trim(p_mensagem));
+  return query select novo.codigo, novo.token;
+end $$;
+
+create or replace function ler_ticket(p_token uuid)
+returns table(codigo text, status text, autor text, texto text, criado_em timestamptz)
+language sql security definer set search_path = public as $$
+  select t.codigo, t.status, m.autor, m.texto, m.criado_em
+  from tickets t join mensagens m on m.ticket_id = t.id
+  where t.token = p_token
+  order by m.criado_em, m.id;
+$$;
+
+create or replace function responder_ticket_cliente(p_token uuid, p_texto text)
+returns void
+language plpgsql security definer set search_path = public as $$
+declare tid uuid; st text;
+begin
+  if length(trim(coalesce(p_texto,''))) = 0 or length(p_texto) > 2000 then
+    raise exception 'texto invalido';
+  end if;
+  select id, status into tid, st from tickets where token = p_token;
+  if tid is null then raise exception 'ticket nao encontrado'; end if;
+  if st = 'fechado' then raise exception 'ticket fechado'; end if;
+  insert into mensagens (ticket_id, autor, texto) values (tid, 'cliente', trim(p_texto));
+  update tickets set status = 'aberto' where id = tid;
+end $$;
